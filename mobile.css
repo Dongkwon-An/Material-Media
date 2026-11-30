@@ -59,6 +59,7 @@ html.mn-lock, html.mn-lock body { overflow: hidden; }
 
   /* ================= home (index) ================= */
   .part { min-height: 0; padding: 56px 0; }
+  .part.part--footer { padding: 32px var(--edge) 16px; }
   .part--hero { height: auto; min-height: 0; display: block; padding: 0 0 48px; }
   .carousel { --carousel-top: 14px; height: calc((100vw - 32px) * 0.72); max-height: none; min-height: 0; margin-left: var(--pad); margin-right: var(--pad); }
   .carousel__track { transform: translateX(calc(-1 * var(--pos, 2) * (100% + var(--col-gap)) + var(--drag, 0px))); }

@@ -210,7 +210,7 @@ document.querySelectorAll('a[href="#"]').forEach((a) =>
     play(v);
     v.addEventListener("loadeddata", () => play(v));
     v.addEventListener("canplay", () => play(v));
-    v.addEventListener("pause", () => { if (!document.hidden) setTimeout(() => play(v), 200); });
+    v.addEventListener("pause", () => { if (!document.hidden && !window.__mmLeaving) setTimeout(() => play(v), 200); });
     // if the light web copy is missing, fall back to the original file
     v.addEventListener("error", () => {
       if (v.src.includes("/web/")) { v.src = v.src.replace("/web/", "/"); v.load(); play(v); }
@@ -225,7 +225,15 @@ document.querySelectorAll('a[href="#"]').forEach((a) =>
   ["click", "keydown", "scroll", "touchstart"].forEach((ev) =>
     window.addEventListener(ev, kick, { once: true, passive: true }));
   document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
+  addEventListener("pageshow", (e) => { window.__mmLeaving = false; if (e.persisted) kick(); });
 })();
+
+/* leaving the page (e.g. home → storage): stop every video here, so a phone frees its
+   video decoders for the next page instead of keeping them busy in the back/forward cache */
+addEventListener("pagehide", () => {
+  window.__mmLeaving = true;
+  document.querySelectorAll("video").forEach((v) => { try { v.pause(); } catch (e) {} });
+});
 
 /* ======================================================
    5. INTRO VIDEO PLAYLIST — six field videos one after another, looping

@@ -45,7 +45,7 @@ html.mn-lock, html.mn-lock body { overflow: hidden; }
   .lnb-site__arrow:hover { background: var(--white); color: var(--black); }
   .box-btn:hover { background: var(--white); color: var(--black); }
   .box-btn.is-active, .box-btn.is-active:hover { background: var(--black); color: var(--white); }
-  .part-arrow { display: none; }
+  .part-arrow, .part-arrow.is-up { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; -webkit-tap-highlight-color: transparent; }
 
   .part--footer, .cl-foot, .st-foot { padding: 32px var(--edge) 16px; }
   .footer__copy { font-size: 12px; }

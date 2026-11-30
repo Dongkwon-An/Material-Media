@@ -114,15 +114,15 @@
       const lang = document.documentElement.dataset.lang || "en";
       const big = [...lnb.querySelectorAll(".lnb__nav > a")];
       const sites = [...wrap.querySelectorAll(".lnb-site__menu a")];
-      const bigLinks = (big.length ? big : sites).map((a) =>
+      const bigLinks = big.map((a) =>
         `<a class="mm-menu__big${a.classList.contains("is-active") || a.classList.contains("is-current") ? " is-on" : ""}" href="${a.getAttribute("href")}">${esc(a.textContent.trim())}</a>`).join("");
-      const siteLinks = big.length ? sites.map((a) =>
-        `<a class="mm-menu__small${a.classList.contains("is-current") ? " is-on" : ""}" href="${a.getAttribute("href")}">${esc(a.textContent.trim())}</a>`).join("") : "";
+      const siteLinks = sites.map((a) =>
+        `<a class="mm-menu__small${a.classList.contains("is-current") ? " is-on" : ""}" href="${a.getAttribute("href")}">${esc(a.textContent.trim())}</a>`).join("");
       pane.innerHTML =
         `<div class="mm-menu__top"><span class="mm-menu__name">${esc(logo.textContent.trim())}</span>` +
         `<button class="mm-menu__x" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="1.4"/></svg></button></div>` +
-        `<nav class="mm-menu__bigs">${bigLinks}</nav>` +
-        `<div class="mm-menu__smalls">${siteLinks}` +
+        (bigLinks ? `<nav class="mm-menu__bigs">${bigLinks}</nav>` : "") +
+        `<div class="mm-menu__smalls${bigLinks ? "" : " mm-menu__smalls--only"}">${siteLinks}` +
         `<div class="mm-menu__lang"><button type="button" data-lang="ko" class="${lang === "ko" ? "is-on" : ""}">KR</button><span>/</span><button type="button" data-lang="en" class="${lang === "en" ? "is-on" : ""}">EN</button></div></div>`;
     };
     // the name and the X sit exactly where the logo and the ☰ are

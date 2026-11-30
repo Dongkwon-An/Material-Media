@@ -333,6 +333,7 @@ html.mn-lock, html.mn-lock body { overflow: hidden; }
 }
 .mm-menu .mm-menu__big.is-on { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .mm-menu__smalls { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 22px; font-size: 16px; }
+.mm-menu__smalls--only { margin-top: 36px; }
 .mm-menu .mm-menu__small.is-on { text-decoration: underline; text-underline-offset: 4px; }
 .mm-menu__lang { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
 .mm-menu__lang span { opacity: 0.5; }

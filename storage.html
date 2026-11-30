@@ -109,8 +109,13 @@
     if (touch) {
       const vids = [...document.querySelectorAll(".st-pic video")];
       vids.forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("autoplay", ""); });
-      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: 0.1 });
-      vids.forEach((v) => io.observe(v));
+      // watch the visible frame (.st-pic), not the oversized <video> inside it: the video is
+      // cropped to a small part of itself, so its own visible ratio stays under any threshold
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        const v = e.target.querySelector("video");
+        if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+      }), { threshold: 0.1 });
+      vids.forEach((v) => io.observe(v.parentNode));
       const kick = () => vids.forEach((v) => { const r = v.parentNode.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {}); });
       ["touchstart", "scroll"].forEach((ev) => addEventListener(ev, kick, { once: true, passive: true }));
       document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });

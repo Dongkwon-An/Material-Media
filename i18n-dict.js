@@ -539,6 +539,7 @@ window.MM_EN = [
   ["아카이브 이용하기", "Using the Archive"],
   ["아카이브 절차", "Archive Process"],
   ["아카이브는 PC 웹에서 이용해 주세요", "Please use the archive on a PC"],
+  ["아카이브는 PC 웹에서 이용해 주세요.", "Please use the archive on a PC."],
   ["아트선재센터", "Art Sonje Center"],
   ["아트스페이스 풀", "Art Space Pool"],
   ["안개 속에서", "In the Fog"],

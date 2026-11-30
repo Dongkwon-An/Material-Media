@@ -60,7 +60,10 @@ html.mn-lock, html.mn-lock body { overflow: hidden; }
   /* ================= home (index) ================= */
   .part { min-height: 0; padding: 56px 0; }
   .part--hero { height: auto; min-height: 0; display: block; padding: 0 0 48px; }
-  .carousel { --carousel-top: 14px; height: calc((100vw - 32px) * 0.72); max-height: none; min-height: 0; }
+  .carousel { --carousel-top: 14px; height: calc((100vw - 32px) * 0.72); max-height: none; min-height: 0; margin-left: var(--pad); margin-right: var(--pad); }
+  .carousel__track { transform: translateX(calc(-1 * var(--pos, 2) * (100% + var(--col-gap)) + var(--drag, 0px))); }
+  .slide { flex-basis: 100%; }
+  .m-br { display: inline; }
   .slide__caption { right: 10px; bottom: 9px; left: 10px; font-size: 11px; }
   .dots-row { margin-top: 14px; }
   .dots { gap: 10px; height: 24px; padding: 0 18px; }

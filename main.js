@@ -63,6 +63,39 @@
   };
   setPos(CLONES, false);
   restartAuto();
+
+  // swipe (touch / pen / mouse drag)
+  const carousel = track.parentElement;
+  let sx = 0, sy = 0, dx = 0, drag = 0; // drag: 0 none, 1 undecided, 2 horizontal
+  carousel.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (pos >= n + CLONES) setPos(pos - n, false); else if (pos < CLONES) setPos(pos + n, false);
+    sx = e.clientX; sy = e.clientY; dx = 0; drag = 1;
+  });
+  carousel.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const mx = e.clientX - sx, my = e.clientY - sy;
+    if (drag === 1) {
+      if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
+      if (Math.abs(my) > Math.abs(mx)) { drag = 0; return; }
+      drag = 2; clearInterval(timer); track.classList.add("no-anim");
+      try { carousel.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    dx = mx; track.style.setProperty("--drag", dx + "px");
+    e.preventDefault();
+  });
+  const endDrag = () => {
+    if (drag !== 2) { drag = 0; return; }
+    drag = 0;
+    track.style.setProperty("--drag", "0px");
+    const w = carousel.clientWidth;
+    const step = Math.abs(dx) > Math.min(60, w * 0.15) ? (dx < 0 ? 1 : -1) : 0;
+    goTo(pos + step);
+    restartAuto();
+  };
+  carousel.addEventListener("pointerup", endDrag);
+  carousel.addEventListener("pointercancel", endDrag);
+  carousel.addEventListener("dragstart", (e) => e.preventDefault());
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) clearInterval(timer); else restartAuto();
   });

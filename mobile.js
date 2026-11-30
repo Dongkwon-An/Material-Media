@@ -24,8 +24,7 @@
           (onArchive ? "" : '<button class="mn__x" type="button" aria-label="닫기">X</button>') +
         "</div>" +
         '<div class="mn__body">' +
-          '<p class="mn__title" id="mnTitle">아카이브는 PC 웹에서 이용해 주세요</p>' +
-          '<p class="mn__sub">작품 등록과 정보 기입은 넓은 화면에서 진행됩니다.<br>컴퓨터로 접속해 주세요.</p>' +
+          '<p class="mn__title" id="mnTitle">아카이브는 PC 웹에서 이용해 주세요.</p>' +
         "</div>" +
         '<div class="mn__foot">' +
           (onArchive

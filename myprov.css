@@ -36,7 +36,7 @@
 .pv [data-manual] .drow--4:not(.drow--head) .drow__cells > span:nth-child(3) { width: 20%; }
 .pv [data-manual] .drow--4:not(.drow--head) .drow__cells > span:nth-child(4) { width: 18%; }
 .pv [data-manual] .mini-btn--change { visibility: hidden; }
-.pv-add { font-size: var(--t17); font-weight: 500; }
+
 
 .page-prov .up-next { margin-top: calc(156 * var(--u)); }
 

@@ -428,7 +428,16 @@
       if (nav && nav.type === "reload") sessionStorage.removeItem("mm_submitted");
       const done = sessionStorage.getItem("mm_submitted");
       const w = done && WORKS.find((x) => x.title === done && (x.state === "미작성" || x.state === "반려"));
-      if (w) { w.state = "대기중"; w.result = "-"; w.action = { label: "수정하기", goto: "resume" }; }
+      if (w) {
+        w.state = "대기중"; w.result = "-"; w.action = { label: "수정하기", goto: "resume" };
+        // a new work (작품명) takes the 소장품명 written on Details
+        if (w.empty) {
+          const t = sessionStorage.getItem("mm_title");
+          if (t) { w.title = t; w.empty = false; }
+          const d = new Date(), p = (n) => String(n).padStart(2, "0");
+          w.date = `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}`;
+        }
+      }
     } catch (err) {}
 
     let currentState = "전체";
@@ -794,6 +803,12 @@
       box.appendChild(input); fld.appendChild(box);
       fld._input = input;
       input.addEventListener("input", () => { fld.classList.remove("is-missing", "is-fix"); check(); });
+      // 소장품명 → shown on the My Archive list once this work is submitted
+      if (key === "title") {
+        const keep = (v) => { try { sessionStorage.setItem("mm_title", v.trim()); } catch (e) {} };
+        keep(input.value);
+        input.addEventListener("input", () => keep(input.value));
+      }
 
       if (kind === "select") {
         input.readOnly = true;

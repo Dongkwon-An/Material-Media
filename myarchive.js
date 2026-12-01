@@ -1,6 +1,34 @@
 (() => {
   // the text as written by this page, whatever language is shown (i18n.js)
   const T = (el) => (el ? (window.mmOrig ? window.mmOrig(el) : el.textContent) : "");
+  /* 스틸컷 images: JPG / PNG / WebP / TIF. A browser can't show a TIF by itself (Safari can,
+     Chrome can't), so a TIF is decoded here (lib/UTIF.js, loaded only when needed) into a
+     JPEG preview. */
+  const STILL_RE = /\.(jpe?g|png|webp|tiff?)$/i, STILL_TYPE = /^image\/(jpeg|png|webp|tiff)$/;
+  const isStill = (f) => STILL_RE.test(f.name) || STILL_TYPE.test(f.type);
+  const isTif = (f) => /\.tiff?$/i.test(f.name) || f.type === "image/tiff";
+  const addScript = (src) => new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  let utifReady = null;
+  const tifPreview = async (f) => {
+    utifReady = utifReady || addScript("lib/pako_inflate.min.js").then(() => addScript("lib/UTIF.js"));
+    await utifReady;
+    const buf = await f.arrayBuffer();
+    const ifds = window.UTIF.decode(buf);
+    const page = ifds.reduce((a, b) => ((b.width || 0) * (b.height || 0) > (a.width || 0) * (a.height || 0) ? b : a), ifds[0]);
+    window.UTIF.decodeImage(buf, page, ifds);
+    const rgba = window.UTIF.toRGBA8(page), w = page.width, h = page.height;
+    const full = document.createElement("canvas"); full.width = w; full.height = h;
+    full.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(rgba.buffer, rgba.byteOffset, w * h * 4), w, h), 0, 0);
+    const k = Math.min(1, 1600 / Math.max(w, h));           // a preview is enough for the thumbnail
+    const c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(full, 0, 0, c.width, c.height);
+    const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.9));
+    return URL.createObjectURL(blob);
+  };
+  const stillUrl = async (f) => {
+    if (!isTif(f)) return URL.createObjectURL(f);
+    try { return await tifPreview(f); } catch (e) { return URL.createObjectURL(f); }   // Safari shows TIF directly
+  };
   /* ======================================================
      Where the buttons go. Fill in a file name when that page exists;
      an empty value means the button does nothing for now.
@@ -541,7 +569,7 @@
       });
     });
 
-    // 스틸컷: jpg / png / webp, max 3, shown as photos
+    // 스틸컷: jpg / png / webp / tif, max 3, shown as photos
     const MAX = 3, stills = [];
     const stillInput = $("stillInput"), thumbs = $("stillThumbs"), add = $("stillAdd"), box = $("stills");
     const drawStills = () => {
@@ -559,13 +587,13 @@
       $("stillCount").textContent = stills.length ? `${stills.length} / ${MAX}` : "";
     };
     add.addEventListener("click", () => stillInput.click());
-    stillInput.addEventListener("change", () => {
+    stillInput.addEventListener("change", async () => {
       const files = [...stillInput.files]; stillInput.value = "";
-      const ok = files.filter((f) => /\.(jpe?g|png|webp)$/i.test(f.name) || /^image\/(jpeg|png|webp)$/.test(f.type));
-      if (ok.length < files.length) toast("JPG, PNG, WebP 파일만 업로드할 수 있습니다.");
+      const ok = files.filter(isStill);
+      if (ok.length < files.length) toast("JPG, PNG, WebP, TIF 파일만 업로드할 수 있습니다.");
       const room = MAX - stills.length;
       if (ok.length > room) toast("스틸컷은 최대 3장까지 올릴 수 있습니다.");
-      ok.slice(0, room).forEach((f) => stills.push({ name: f.name, url: URL.createObjectURL(f) }));
+      for (const f of ok.slice(0, room)) { if (stills.length >= MAX) break; stills.push({ name: f.name, url: await stillUrl(f) }); drawStills(); }
       drawStills();
     });
     drawStills();
@@ -911,13 +939,13 @@
       check();
     };
     vAdd.addEventListener("click", () => vInput.click());
-    vInput.addEventListener("change", () => {
+    vInput.addEventListener("change", async () => {
       const files = [...vInput.files]; vInput.value = "";
-      const ok = files.filter((f) => /\.(jpe?g|png|webp)$/i.test(f.name) || /^image\/(jpeg|png|webp)$/.test(f.type));
-      if (ok.length < files.length) toast("JPG, PNG, WebP 파일만 업로드할 수 있습니다.");
+      const ok = files.filter(isStill);
+      if (ok.length < files.length) toast("JPG, PNG, WebP, TIF 파일만 업로드할 수 있습니다.");
       const room = MAX - vStills.length;
       if (ok.length > room) toast("스틸컷은 최대 3장까지 올릴 수 있습니다.");
-      ok.slice(0, room).forEach((f) => vStills.push({ name: f.name, url: URL.createObjectURL(f) }));
+      for (const f of ok.slice(0, room)) { if (vStills.length >= MAX) break; vStills.push({ name: f.name, url: await stillUrl(f) }); drawV(); }
       drawV();
     });
 

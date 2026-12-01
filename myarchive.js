@@ -758,6 +758,24 @@
       lens: m.lens || "",
       venue: org || ""
     };
+    // 전시용: 어떤 파일을 올려도 같은 작품 정보로 채운다 (파일 형식만 올린 파일에서)
+    Object.assign(AUTO, {
+      title: "그대는 무엇이든 될 수 있다",
+      artistKo: "안동권",
+      artistEn: "An Dongkwon",
+      year: "2026",
+      material: "단채널 비디오",
+      type: "영상·사운드",
+      channel: "단채널",
+      audio: "사운드",
+      color: "흑백",
+      duration: "00:06:44",
+      size: "747.6MB",
+      resolution: "4K",
+      player: "-",
+      camera: "-",
+      lens: "-"
+    });
     const DEFAULT = { soundproof: "필수", loop: "필수" };   // white selects start on their first option
 
     const CHEV = '<svg viewBox="0 0 10 6" fill="none" stroke="#000" stroke-width="1.4"><path d="M1 1l4 4 4-4"/></svg>';

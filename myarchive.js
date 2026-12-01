@@ -598,7 +598,7 @@
     });
     drawStills();
 
-    // 추가 자료: pdf / word only, rows become links
+    // 추가 자료: pdf / word only, rows show the file name
     const docs = [], docInput = $("docInput"), docRows = $("docRows");
     const DOC_RE = /\.(pdf|docx?)$/i;
     let replaceAt = -1;
@@ -609,9 +609,10 @@
       `<button class="mini-btn mini-btn--x" type="button" aria-label="삭제"${empty ? " disabled" : ""}>X</button></div>`;
     const drawDocs = () => {
       if (!docs.length) { docRows.innerHTML = rowHTML("01", '<span class="is-empty">파일을 업로드해주세요.</span>', "-", true); return; }
-      docRows.innerHTML = docs.map((d, i) => rowHTML(String(i + 1).padStart(2, "0"), '<a target="_blank" rel="noopener"></a>', d.date, false)).join("");
+      // file name only (no link): the file itself is never opened or previewed here
+      docRows.innerHTML = docs.map((d, i) => rowHTML(String(i + 1).padStart(2, "0"), '<span class="doc-name"></span>', d.date, false)).join("");
       docRows.querySelectorAll(".drow").forEach((row, i) => {
-        const a = row.querySelector("a"); a.href = docs[i].url; a.textContent = docs[i].name;
+        row.querySelector(".doc-name").textContent = docs[i].name;
         row.querySelector(".mini-btn--change").addEventListener("click", () => { replaceAt = i; docInput.click(); });
         row.querySelector(".mini-btn--x").addEventListener("click", () => { URL.revokeObjectURL(docs[i].url); docs.splice(i, 1); drawDocs(); });
       });

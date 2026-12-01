@@ -1019,6 +1019,44 @@
 
     // 연혁 tables + 권리: upload PDF / Word, file becomes a link (same as the Upload page)
     document.querySelectorAll("[data-pv]").forEach((wrap) => {
+      if (wrap.hasAttribute("data-manual")) {
+        // 전시 이력: typed in directly — 전시기관 · 전시명과 기관 · 전시 기간
+        const rows = wrap.querySelector(".dt-rows");
+        const ph = ["직접 입력해주세요.", "-", "-"];
+        const data = [["", "", ""]];
+        const draw = () => {
+          rows.innerHTML = data.map((d, k) =>
+            `<div class="drow drow--4"><div class="drow__cells"><span>${pad(k + 1)}</span>` +
+            d.map((_, c) => `<span><input class="pv-in" type="text" placeholder="${ph[c]}"></span>`).join("") +
+            `</div>${btns(data.length === 1 && !d.some(Boolean))}</div>`).join("");
+          rows.querySelectorAll(".drow").forEach((r, k) => {
+            r.querySelectorAll(".pv-in").forEach((inp, c) => {
+              inp.value = data[k][c];
+              inp.setAttribute("aria-label", ["전시기관", "전시명과 기관", "전시 기간"][c]);
+              inp.addEventListener("input", () => {
+                data[k][c] = inp.value;
+                wrap.classList.remove("is-fix");
+                const x = r.querySelector(".mini-btn--x");
+                x.disabled = data.length === 1 && !data[k].some((v) => v.trim());
+                // the last row got something → one more empty row underneath
+                if (k === data.length - 1 && data[k].some((v) => v.trim())) {
+                  data.push(["", "", ""]);
+                  const pos = inp.selectionStart; draw();
+                  const again = rows.querySelectorAll(".drow")[k].querySelectorAll(".pv-in")[c];
+                  again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) {}
+                }
+              });
+            });
+            r.querySelector(".mini-btn--x").addEventListener("click", () => {
+              if (data.length > 1) data.splice(k, 1); else data[0] = ["", "", ""];
+              if (!data.length || data[data.length - 1].some((v) => v.trim())) data.push(["", "", ""]);
+              draw();
+            });
+          });
+        };
+        draw();
+        return;
+      }
       const four = wrap.dataset.cols === "4";
       const fixed = wrap.dataset.fixed ? wrap.dataset.fixed.split("|") : null;
       const rows = wrap.querySelector(".dt-rows"), input = wrap.querySelector("input[type=file]");

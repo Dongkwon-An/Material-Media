@@ -27,6 +27,16 @@
 .pv-row-up { height: calc(25 * var(--u)); min-width: calc(66 * var(--u)); }
 .pv .drow__cells > span.pv-cell-btn { overflow: visible; }
 
+/* 전시 이력: typed in directly (no file) — each cell is a text field, empty ones show gray hints;
+   a new empty row appears once the last one has something in it */
+.pv-in { display: block; width: 100%; padding: 0; border: 0; background: transparent; outline: none; font: inherit; color: var(--black); text-align: center; }
+.pv-in::placeholder { color: #a6a6a6; opacity: 1; }
+.pv [data-manual] .drow__cells > span:nth-child(2) { width: 22%; }
+.pv [data-manual] .drow__cells > span:nth-child(2) .pv-in { text-align: left; }
+.pv [data-manual] .drow--4:not(.drow--head) .drow__cells > span:nth-child(3) { width: 20%; }
+.pv [data-manual] .drow--4:not(.drow--head) .drow__cells > span:nth-child(4) { width: 18%; }
+.pv [data-manual] .mini-btn--change { visibility: hidden; }
+
 .page-prov .up-next { margin-top: calc(156 * var(--u)); }
 
 /* revision mode: history the reviewer asked to fix */

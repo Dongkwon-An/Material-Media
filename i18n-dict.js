@@ -795,6 +795,7 @@ window.MM_EN = [
   ["지진과 같은 재해에서 센터를", "A seismic design that protects the center"],
   ["지진과 같은 재해에서 센터를 보호하는 내진설계 구조", "A seismic design that protects the center from disasters such as earthquakes"],
   ["직접 입력", "Enter manually"],
+  ["직접 입력해주세요.", "Please enter it directly."],
   ["직책", "Position"],
   ["진본 보존", "Preserving Originals"],
   ["진행 중", "In Progress"],

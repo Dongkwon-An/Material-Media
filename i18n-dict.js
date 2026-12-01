@@ -46,6 +46,7 @@ window.MM_EN = [
   ["Moving image는 단채널·다채널 비디오, 애니메이션, 필름, 파운드 푸티지처럼 시간에 따라 움직이는 이미지로 이루어진 작품입니다.", "Moving image covers works made of images that move in time, such as single- and multi-channel video, animation, film and found footage."],
   ["Network-based art는 인터넷, 실시간 데이터, 위치 정보, 웹 브라우저처럼 네트워크 연결을 바탕으로 작동하는 작품입니다.", "Network-based art covers works that run on network connections, such as the internet, real-time data, location data and web browsers."],
   ["PDF, Word 파일만 업로드할 수 있습니다.", "Only PDF and Word files can be uploaded."],
+  ["PDF, Word, SketchUp 파일만 업로드할 수 있습니다.", "Only PDF, Word and SketchUp files can be uploaded."],
   ["PKM갤러리", "PKM Gallery"],
   ["PUE가 낮을수록 전력 효율이 높고, 친환경적입니다.", "The lower the PUE, the more power-efficient and eco-friendly."],
   ["Performance는 퍼포먼스, 무용, 연극적 행위처럼 몸과 행위가 중심이 되는 작품과 그 기록입니다.", "Performance covers works centered on the body and action, such as performance, dance and theatrical acts, and their records."],

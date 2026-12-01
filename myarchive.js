@@ -903,11 +903,14 @@
     fit();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
-    /* ---- 예산안 / 설치도면: PDF·Word, rows become links ---- */
+    /* ---- 예산안 / 설치도면: PDF·Word (설치도면은 SketchUp도), rows become links ---- */
     const DOC_RE = /\.(pdf|docx?)$/i;
     const today = () => { const d = new Date(); return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`; };
     const docSets = [...document.querySelectorAll("[data-docs]")].map((wrap) => {
       const docs = [], rows = wrap.querySelector(".dt-rows"), input = wrap.querySelector("input[type=file]");
+      // 설치도면 also takes SketchUp (.skp) files
+      const skp = wrap.dataset.docs === "plan";
+      const RE = skp ? /\.(pdf|docx?|skp)$/i : DOC_RE;
       let at = -1;
       const row = (num, nameHTML, date, empty) =>
         `<div class="drow"><div class="drow__cells"><span>${num}</span><span>${nameHTML}</span><span>${date}</span></div>` +
@@ -919,6 +922,7 @@
           rows.innerHTML = docs.map((d, k) => row(pad(k + 1), '<a target="_blank" rel="noopener"></a>', d.date, false)).join("");
           rows.querySelectorAll(".drow").forEach((r, k) => {
             const a = r.querySelector("a"); a.href = docs[k].url; a.textContent = docs[k].name;
+            if (/\.skp$/i.test(docs[k].name)) a.download = docs[k].name;   // a browser can't open .skp: save it
             r.querySelector(".mini-btn--change").addEventListener("click", () => { at = k; input.click(); });
             r.querySelector(".mini-btn--x").addEventListener("click", () => { URL.revokeObjectURL(docs[k].url); docs.splice(k, 1); draw(); });
           });
@@ -930,7 +934,7 @@
       input.addEventListener("change", () => {
         const f = input.files[0]; input.value = "";
         if (!f) return;
-        if (!DOC_RE.test(f.name)) { toast("PDF, Word 파일만 업로드할 수 있습니다."); return; }
+        if (!RE.test(f.name)) { toast(skp ? "PDF, Word, SketchUp 파일만 업로드할 수 있습니다." : "PDF, Word 파일만 업로드할 수 있습니다."); return; }
         const item = { name: f.name, url: URL.createObjectURL(f), date: today() };
         if (at >= 0) { URL.revokeObjectURL(docs[at].url); docs[at] = item; } else docs.push(item);
         draw();

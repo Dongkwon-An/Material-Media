@@ -1038,22 +1038,20 @@
                 wrap.classList.remove("is-fix");
                 const x = r.querySelector(".mini-btn--x");
                 x.disabled = data.length === 1 && !data[k].some((v) => v.trim());
-                // the last row got something → one more empty row underneath
-                if (k === data.length - 1 && data[k].some((v) => v.trim())) {
-                  data.push(["", "", ""]);
-                  const pos = inp.selectionStart; draw();
-                  const again = rows.querySelectorAll(".drow")[k].querySelectorAll(".pv-in")[c];
-                  again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) {}
-                }
               });
             });
             r.querySelector(".mini-btn--x").addEventListener("click", () => {
               if (data.length > 1) data.splice(k, 1); else data[0] = ["", "", ""];
-              if (!data.length || data[data.length - 1].some((v) => v.trim())) data.push(["", "", ""]);
               draw();
             });
           });
         };
+        // + adds one more empty row underneath
+        wrap.querySelector(".pv-add").addEventListener("click", () => {
+          data.push(["", "", ""]); draw();
+          const ins = rows.querySelectorAll(".drow")[data.length - 1].querySelectorAll(".pv-in");
+          ins[0].focus();
+        });
         draw();
         return;
       }

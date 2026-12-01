@@ -387,10 +387,10 @@
 
     const WORKS = [
       { state: "미작성", title: "작품명", empty: true, date: "2026.11.12", result: "-", action: { label: "시작하기", goto: "upload" } },   // not written yet: placeholder name, gray
-      { state: "대기중", title: "무제 2", date: "2026.11.08", result: "-",     action: { label: "수정하기", goto: "resume" } },
-      { state: "심사중", title: "무제 3", date: "2026.11.03", result: "-",     action: { label: "수정불가", disabled: true } },
-      { state: "반려",   title: "무제 4", date: "2026.10.27", result: "재심사", action: { label: "사유보기", goto: "reason" } },
-      { state: "완료",   title: "무제 5", date: "2026.10.15", result: "통과",   action: { label: "바로가기", goto: "shortcut" } }
+      { state: "대기중", title: "즉흥극 속에 그대가 있다", date: "2026.11.08", result: "-",     action: { label: "수정하기", goto: "resume" } },
+      { state: "심사중", title: "오와열", date: "2026.11.03", result: "-",     action: { label: "수정불가", disabled: true } },
+      { state: "반려",   title: "사나이로 태어나서 할 일도 많다만", date: "2026.10.27", result: "재심사", action: { label: "사유보기", goto: "reason" } },
+      { state: "완료",   title: "그대를 위한 격언", date: "2026.10.15", result: "통과",   action: { label: "바로가기", goto: "shortcut" } }
     ];
 
     // A work submitted through the whole 시작하기 flow (or resubmitted from 사유보기) shows as 대기중 (수정하기) —

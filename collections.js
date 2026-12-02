@@ -524,10 +524,10 @@
     };
     requestAnimationFrame(frame);
   };
-  // ---------- Light & Kinetic: a rod of light turning in the air ----------
+  // ---------- Light & Kinetic: a rod turning in the air (no light effect) ----------
   // the works line up into one long diagonal rod across the middle of the screen; the rod turns slowly in
   // space like a kinetic light sculpture (near end bigger, far end smaller — the pictures always face us),
-  // every work glowing clearly; then the rod comes to rest and each work glides back to its own cell.
+  // then the rod comes to rest and each work glides back to its own cell.
   const wave = () => {
     window.scrollTo(0, 0);
     addEventListener("pointerdown", skip, true);
@@ -544,10 +544,8 @@
     const SPIN = 4800, HOME = 1500, STAG = 50;                        // ms
     const TURNS = 1.25;                                               // how far the rod turns, slowly
     const END = SPIN + HOME + STAG * (n - 1);
-    // light only while the rod turns: on the way home it fades out completely
-    const REST = [1, 0, 0, 0, 0];
     boxes.forEach((b) => {
-      b.style.position = "relative"; b.style.transformOrigin = "50% 50%"; b.style.willChange = "transform, filter, opacity";
+      b.style.position = "relative"; b.style.transformOrigin = "50% 50%"; b.style.willChange = "transform, opacity";
       b.style.transition = "none"; b.style.visibility = "visible"; b.style.opacity = "0";
     });
     // where work i is on the turning rod at angle phi
@@ -566,7 +564,6 @@
       const phi = smooth(t / SPIN) * TURNS * Math.PI * 2;
       // one fixed front-to-back order for the whole motion (the order along the rod): pictures may overlap,
       // but they never pass through or swap places with each other
-      const pulseAt = (t / 1500) % 1;                                 // a light running along the rod
       boxes.forEach((b, i) => {
         const r = rects[i];
         const hx = r.left + r.width / 2, hy = r.top + r.height / 2;
@@ -574,13 +571,6 @@
         const h = smooth((t - SPIN - i * STAG) / HOME);              // back home, softly
         const s0 = (H / r.height) * q.k;
         const x = lerp(q.x, hx, h), y = lerp(q.y, hy, h), s = lerp(s0, 1, h);
-        // light while turning: every work lit, the side coming towards us brighter, and a pulse travelling along the rod
-        const near = Math.max(0, q.z) / (LEN * 0.45);
-        const d = i / (n - 1) - pulseAt, pulse = Math.exp(-(d * d) / 0.006) * (1 - smooth((t - SPIN + 600) / 600));
-        const lit = Math.min(1, 0.65 + 0.35 * near + 0.6 * pulse);
-        const live = [1 + 0.16 * lit, 6 + 10 * lit, 0.6 + 0.4 * lit, 26 + 30 * lit, 0.55 + 0.4 * lit];
-        const f = live.map((v, j) => lerp(v, REST[j], h));
-        b.style.filter = `brightness(${f[0]}) drop-shadow(0 0 ${f[1]}px rgba(245, 248, 255, ${f[2]})) drop-shadow(0 0 ${f[3]}px rgba(140, 180, 255, ${f[4]}))`;
         b.style.opacity = String(Math.min(1, t / 450));
         b.style.zIndex = String(100 + i);
         b.style.transform = T(x - hx, y - hy, 0, 0, 0, 0, s);
